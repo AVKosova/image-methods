@@ -1,0 +1,314 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/image_methods.owl"
+         xmlns="http://example.org/image_methods.owl#">
+
+<owl:Ontology rdf:about="http://example.org/image_methods.owl"/>
+
+<owl:ObjectProperty rdf:about="#зависит_от">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#ЭлементЗнания"/>
+  <rdfs:range rdf:resource="#ЭлементЗнания"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#описание">
+  <rdfs:domain rdf:resource="#ЭлементЗнания"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#источник">
+  <rdfs:domain rdf:resource="#ЭлементЗнания"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#ЭлементЗнания">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#описание"/>
+      <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#источник"/>
+      <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Понятие">
+  <rdfs:subClassOf rdf:resource="#ЭлементЗнания"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Утверждение">
+  <rdfs:subClassOf rdf:resource="#ЭлементЗнания"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Теорема">
+  <rdfs:subClassOf rdf:resource="#Утверждение"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Метод">
+  <rdfs:subClassOf rdf:resource="#ЭлементЗнания"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Пример">
+  <rdfs:subClassOf rdf:resource="#ЭлементЗнания"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#P01">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Одномерное преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">В несимметричной форме прямое преобразование Фурье задаётся формулой F(ω) = ∫ f(t) exp(-iωt) dt. Оно переводит функцию в её частотное представление. Обратное преобразование восстанавливает функцию: f(t) = (1/(2π)) ∫ F(ω) exp(iωt) dω. Оба интеграла берутся по всей вещественной прямой. Формула восстановления применяется при выполнении условий обращения преобразования Фурье.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1, с. 24</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P02">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Свёртка</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Свёртка функций f и h определяется формулой (f*h)(x) = ∫ f(x-u)h(u) du. Интегрирование выполняется по всей вещественной прямой.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 26</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#T03">
+  <rdf:type rdf:resource="#Теорема"/>
+  <rdfs:label xml:lang="ru">Теорема Фубини</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Если функция g(x,y) абсолютно интегрируема на R², то порядок интегрирования можно менять. Абсолютная интегрируемость означает, что ∫∫ |g(x,y)| dxdy &lt; ∞. При этом ∫ (∫ g(x,y) dx) dy = ∫ (∫ g(x,y) dy) dx, и оба повторных интеграла равны двойному интегралу функции g по R².</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 26</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#T04">
+  <rdf:type rdf:resource="#Теорема"/>
+  <зависит_от rdf:resource="#T03"/>
+  <зависит_от rdf:resource="#P01"/>
+  <зависит_от rdf:resource="#P02"/>
+  <rdfs:label xml:lang="ru">Теорема о преобразовании Фурье свёртки</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Если f и h принадлежат L1(R), то их свёртка также принадлежит L1(R). В несимметричной нормировке преобразование Фурье свёртки равно произведению преобразований Фурье исходных функций.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 26–27</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M05">
+  <rdf:type rdf:resource="#Метод"/>
+  <зависит_от rdf:resource="#T04"/>
+  <rdfs:label xml:lang="ru">Вычисление свёртки через преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Вычислить преобразования Фурье исходных функций, перемножить результаты и выполнить обратное преобразование Фурье от полученного результата при умножении.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 27</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P06">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Дискретное преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ДПФ сопоставляет конечному массиву отсчётов массив коэффициентов Фурье. Для изображения размера M на N в нормировке пособия F(u,v) = (1/(MN)) Σ_x Σ_y f(x,y) exp(-i2π(ux/M+vy/N)).Индексы x, y соответственно пробегают диапазоны от 0 до M-1 и от 0 до N-1. Обратное преобразование: f(x,y) = Σ_u Σ_v F(u,v) exp(i2π(ux/M+vy/N)). Индексы u, v соответственно пробегают диапазоны от 0 до M-1 и от 0 до N-1. При использовании программных библиотек необходимо учитывать принятую в них нормировку.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §1.2.2, с. 11–12</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M07">
+  <rdf:type rdf:resource="#Метод"/>
+  <зависит_от rdf:resource="#P06"/>
+  <rdfs:label xml:lang="ru">Быстрое преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">БПФ — эффективный алгоритм вычисления дискретного преобразования Фурье. ДПФ определяет математическое преобразование, а БПФ позволяет вычислить его результат с меньшими вычислительными затратами.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §1.2.2, с. 12</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P08">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Двумерное преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для функции f(x,y) двумерное преобразование Фурье задаётся формулой F(u,v) = ∫∫ f(x,y) exp(-i2π(ux+vy)) dxdy. Интегрирование выполняется по всей плоскости. Переменные u и v обозначают пространственные частоты по направлениям x и y.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2, с. 31</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P09">
+  <rdf:type rdf:resource="#Понятие"/>
+  <зависит_от rdf:resource="#P08"/>
+  <rdfs:label xml:lang="ru">Модуль спектра Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Если F(u,v) = R(u,v) + iI(u,v), то модуль преобразования Фурье равен |F(u,v)| = sqrt(R(u,v)^2 + I(u,v)^2). В пособии он также называется амплитудой или Фурье-спектром. Обычно при визуализации преобразования Фурье изображения отображают именно его модуль.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2, с. 31–32</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P10">
+  <rdf:type rdf:resource="#Понятие"/>
+  <зависит_от rdf:resource="#P08"/>
+  <rdfs:label xml:lang="ru">Обратное двумерное преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для прямого преобразования с множителем exp(-i2π(ux+vy)) обратное преобразование имеет вид f(x,y) = ∫∫ F(u,v) exp(i2π(ux+vy)) dudv. Интегрирование выполняется по всей частотной плоскости. Формула используется при выполнении условий обращения преобразования Фурье.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2, с. 31</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P11">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Взаимная корреляция действительных функций</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для действительных функций f и h взаимная корреляционная функция определяется как (f⊗h)(x) = ∫ f(u-x)h(u) du = ∫ f(u)h(u+x) du. Интегрирование выполняется по всей вещественной прямой. Значение корреляции зависит от сдвига одной функции относительно другой.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 28</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P12">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Среднеквадратичная ошибка MSE</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для изображений одинакового размера N на N среднеквадратичная ошибка равна MSE(I1,I2) = (1/N^2) Σ_i Σ_j (I1(i,j)-I2(i,j))^2. Она измеряет среднее значение квадратов попиксельных различий интенсивности. Умножение яркости изображения на константу может увеличить MSE, хотя структура изображения сохраняется.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 40–41</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P13">
+  <rdf:type rdf:resource="#Понятие"/>
+  <зависит_от rdf:resource="#P11"/>
+  <rdfs:label xml:lang="ru">Нормированная корреляция без вычитания среднего</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для действительных массивов одинакового размера при нулевом сдвиге нормированная корреляция записывается как NCC(a,b) = Σ_k a_k b_k / sqrt((Σ_k a_k^2)(Σ_k b_k^2)). Индекс k перечисляет все элементы массивов. Оба массива должны иметь ненулевую норму. Средние значения не вычитаются. Это дискретная запись нормировки, приведённой в пособии для непрерывных изображений.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Адаптация непрерывной формулы к дискретным данным: Крылов, 2022, §2.2.5, с. 41</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U14">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P02"/>
+  <rdfs:label xml:lang="ru">Коммутативность свёртки</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При существовании рассматриваемых интегралов свёртка коммутативна: (f*h)(x) = (h*f)(x). Перестановка аргументов не меняет результат свёртки.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 28</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U15">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P11"/>
+  <rdfs:label xml:lang="ru">Перестановка аргументов взаимной корреляции</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для действительных функций при принятом определении корреляции (h⊗f)(x) = (f⊗h)(-x). Поэтому перестановка аргументов в общем случае изменяет результат: происходит отражение корреляционного отклика относительно нулевого сдвига. В частных случаях отклики могут совпадать.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 28</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U16">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P08"/>
+  <зависит_от rdf:resource="#M05"/>
+  <зависит_от rdf:resource="#M07"/>
+  <rdfs:label xml:lang="ru">Выбор прямого вычисления свёртки или БПФ</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Теорема о преобразовании Фурье свёртки переносится на двумерные абсолютно интегрируемые функции. Вычисление через БПФ может ускорять свёртку при больших размерах фильтра. Для маленьких фильтров, например 3 на 3 или 5 на 5, стоит использовать прямое вычисление. Приведённые размеры не задают универсального порога: выбор алгоритма зависит от задачи.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.1.1, с. 27; §2.2.5, с. 43</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P17">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Осцилляции Гиббса</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Осцилляции Гиббса — колебания частичных сумм ряда Фурье вблизи разрыва аппроксимируемой функции. Приближение конечной суммой может выходить за диапазон значений исходной функции. На изображениях эффект проявляется около резких перепадов интенсивности.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §1.2.2, с. 14–15</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U18">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P17"/>
+  <rdfs:label xml:lang="ru">Ложное оконтуривание около резких границ</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При аппроксимации изображения конечными суммами ряда Фурье осцилляции около резких границ могут создавать дополнительные полосы и ореолы. Этот эффект называют ложным оконтуриванием или ringing. Видимые колебания возникают при приближении перепада интенсивности. Пример изображения с таким эффектом приведён на рис. 1.2.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §1.2.2, с. 14–15, рис. 1.2; пояснение проявления эффекта</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U19">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P09"/>
+  <rdfs:label xml:lang="ru">Яркий центр при линейной визуализации спектра</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При линейной нормировке модуля спектра большие значения в центральной области могут сделать более слабые значения визуально неразличимыми. Почти единственная яркая точка на отображении сама по себе не доказывает отсутствие остальных частот: причиной может быть большой диапазон значений спектра.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.1, с. 33–34; пояснение результата линейной визуализации</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M20">
+  <rdf:type rdf:resource="#Метод"/>
+  <зависит_от rdf:resource="#U19"/>
+  <rdfs:label xml:lang="ru">Логарифмическая визуализация модуля спектра</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для отображения слабых значений модуля спектра используют логарифмическую шкалу s = c log(1+|r|), где r — отображаемое значение, а c выбирают для нужного диапазона яркости. Логарифмическая шкала сжимает диапазон значений. Сравнение линейной и логарифмической визуализации приведено на рис. 2.8 и 2.9.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.1, с. 33–34, рис. 2.7–2.9</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U21">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P08"/>
+  <rdfs:label xml:lang="ru">Преобразование Фурье прямоугольного изображения</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Пусть f(x,y)=A внутри прямоугольника [0,W1] на [0,W2] и равно нулю вне его, где W1 и W2 положительны. Тогда F(u,v) = A W1 W2 sinc(uW1) sinc(vW2) exp(-iπ(uW1+vW2)). При A&gt;0 модуль равен A W1 W2 |sinc(uW1)| |sinc(vW2)|. Здесь sinc(z)=sin(πz)/(πz), а sinc(0)=1.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2, с. 32, рис. 2.3–2.6</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U22">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#U21"/>
+  <rdfs:label xml:lang="ru">Крестообразная структура спектра прямоугольника</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для прямоугольника с вертикальными и горизонтальными границами произведение sinc-функций объясняет выраженные горизонтальное и вертикальное направления модуля спектра — крест. Изменения интенсивности поперёк вертикальных границ соответствуют горизонтальному направлению частот, а поперёк горизонтальных — вертикальному. Это объяснение относится к модели прямоугольника; по одному кресту нельзя однозначно восстановить произвольное изображение.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string"> Крылов, 2022, §2.2, с. 32; §2.2.1, с. 34</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U23">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#U21"/>
+  <rdfs:label xml:lang="ru">Размер прямоугольника и ширина его спектра</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">У множителя sinc(uW1) первые нули относительно центра находятся при u=±1/W1. Уменьшение ширины прямоугольника по x расширяет центральный лепесток спектра по частоте u. Аналогичная зависимость действует для W2 и v. Поэтому у высокого узкого вертикального прямоугольника спектр вытянут преимущественно горизонтально, поперёк его длинных границ.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2, с. 32; иллюстрации спектров — §2.2.1, с. 34</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U24">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P08"/>
+  <rdfs:label xml:lang="ru">Поворот изображения и его спектра</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При повороте непрерывного изображения на угол θ его преобразование Фурье поворачивается на тот же угол. Вместе с ним поворачивается модуль спектра. Поэтому выраженные направления спектра прямоугольника или полосы поворачиваются вместе с изображением. Свойство проиллюстрировано на рис. 2.16–2.19.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.3, с. 36–37; применение свойства к модулю спектра</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U25">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P10"/>
+  <зависит_от rdf:resource="#P08"/>
+  <rdfs:label xml:lang="ru">Вычисление частной производной через преобразование Фурье</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При соглашении F(u,v)=∫∫f(x,y)exp(-i2π(ux+vy))dxdy преобразование производной по x равно i2πu F(u,v). Поэтому производную можно получить, вычислив спектр изображения, умножив его на i2πu и выполнив обратное преобразование: ∂f/∂x = F^(-1){i2πu F(u,v)}. Требуются условия, позволяющие дифференцировать формулу обращения под знаком интеграла.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.2, с. 35; указано условие применимости вывода</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U26">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P13"/>
+  <зависит_от rdf:resource="#P12"/>
+  <rdfs:label xml:lang="ru">Корреляция при умножении яркости на константу</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Если два ненулевых действительных изображения при нулевом сдвиге связаны равенством b=c a, где c&gt;0, их нормированная корреляция без вычитания среднего равна 1. При этом MSE может быть положительной. При c&lt;0 корреляция равна -1. Для массива с нулевой нормой такая нормировка не определена.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 40–41; условия ненулевой нормы, знака константы и нулевого сдвига уточнены</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E27">
+  <rdf:type rdf:resource="#Пример"/>
+  <зависит_от rdf:resource="#U26"/>
+  <зависит_от rdf:resource="#P13"/>
+  <зависит_от rdf:resource="#P12"/>
+  <rdfs:label xml:lang="ru">Сравнение массивов [1, 2] и [2, 4]</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для a=[1,2] и b=[2,4] среднеквадратичная ошибка MSE=((1-2)^2+(2-4)^2)/2=2.5. Нормированная корреляция без вычитания среднего NCC=(1·2+2·4)/sqrt((1^2+2^2)(2^2+4^2))=1. Второй массив вдвое ярче первого. Пример показывает, что изменение масштаба яркости влияет на MSE, но при положительном множителе не уменьшает такую корреляцию.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 40–41</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#P28">
+  <rdf:type rdf:resource="#Понятие"/>
+  <rdfs:label xml:lang="ru">Образец и скользящее окно</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Образец F — небольшое дискретное изображение размера M на M. В рассматриваемой схеме M нечётно. На большем изображении I перемещают окно того же размера и сравнивают его содержимое с образцом. Положение окна задаётся координатами его центра.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 41–42</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#M29">
+  <rdf:type rdf:resource="#Метод"/>
+  <зависит_от rdf:resource="#P28"/>
+  <зависит_от rdf:resource="#P11"/>
+  <rdfs:label xml:lang="ru">Поиск образца с помощью взаимной корреляции</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Для каждого центра окна (X,Y) вычисляют отклик I'(X,Y)=Σ_i Σ_j F(i,j)I(X+i,Y+j), где i и j идут от -floor(M/2) до floor(M/2). Максимумы полученной карты задают кандидатов на положения образца. Формула использует ненормированную корреляцию без вычитания среднего, поэтому отклик зависит в том числе от масштаба яркости сравниваемых блоков.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 41–42; оговорка о ненормированном отклике следует из формулы</источник>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#U30">
+  <rdf:type rdf:resource="#Утверждение"/>
+  <зависит_от rdf:resource="#P02"/>
+  <зависит_от rdf:resource="#M29"/>
+  <rdfs:label xml:lang="ru">Проблема границ и способы её обработки</rdfs:label>
+  <описание rdf:datatype="http://www.w3.org/2001/XMLSchema#string">При свёртке или корреляции около края часть окна выходит за пределы изображения. В пособии приведены три способа решения: вычислять отклик только там, где окно целиком находится внутри изображения; продолжить изображение нулевыми значениями; использовать чётное отражение изображения за его границами. Выбор способа зависит от задачи обработки изображений.</описание>
+  <источник rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крылов, 2022, §2.2.5, с. 42</источник>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Понятие"/>
+    <rdf:Description rdf:about="#Утверждение"/>
+    <rdf:Description rdf:about="#Метод"/>
+    <rdf:Description rdf:about="#Пример"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

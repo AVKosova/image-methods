@@ -1,0 +1,27 @@
+# Формы SHACL для онтологии «Математические методы обработки изображений».
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix :    <http://example.org/image_methods.owl#> .
+@prefix shp: <http://example.org/image_methods/shapes#> .
+
+shp:ЭлементЗнания a sh:NodeShape ;
+    sh:targetClass :ЭлементЗнания ;
+
+    # 1. Обязательное непустое текстовое описание.
+    sh:property [
+        sh:path :описание ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "У элемента знаний должно быть непустое текстовое описание."
+    ] ;
+
+    # 2. Обязательный непустой текстовый источник.
+    sh:property [
+        sh:path :источник ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "У элемента знаний должен быть непустой текстовый источник."
+    ] .
