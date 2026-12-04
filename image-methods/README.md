@@ -68,7 +68,3 @@ python scripts/eval_search.py --per-query # оценка поиска и выд�
 ```
 
 Раздел будет дополняться.
-## Установка зависимостей
-
-Из корня проекта выполните команду: `python -m pip install -r requirements.txt`.
-Для запуска Pellet требуется Java, совместимая с owlready2 0.46.
