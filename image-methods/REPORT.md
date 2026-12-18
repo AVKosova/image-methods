@@ -349,13 +349,22 @@
 | Почему при линейном отображении спектра слабые частоты могут быть почти не видны? | Большие значения спектра задают масштаб яркости, поэтому слабые компоненты могут быть неразличимы (U19). |
 | Что мы обсуждали про Фубини? | `Найдено в архиве: z1`. В записи z1 обсуждались абсолютная интегрируемость (T03), теорема Тонелли и разложение функции на положительную и отрицательную части. Последние два пункта не были найдены в корпусе. |
 
-После четырёх следующих ответов первый разговор вышел из окна. По уточняющему вопросу приложение нашло его в архиве под ID `z1`.
-
 ## Пример: поиск публикации по ключевым словам
 
-В запуске `python src/openalex_client.py` поиск по ключевым словам `FFT convolution image filtering` вернул три работы. Для проверки была взята первая работа с DOI:
+**Запрос:** `FFT convolution image filtering`.
 
-- **Название:** FFT and Convolution Performance in Image Filtering on GPU.
-- **Год:** 2006.
-- **DOI:** [10.1109/iv.2006.53](https://doi.org/10.1109/iv.2006.53).
-- **Результат проверки в OpenAlex:** `verified`.
+**Вывод `python src/openalex_client.py`:**
+
+```text
+Инструменты MCP: ['search_works', 'check_reference']
+Получено работ: 3
+Проверяем: FFT and Convolution Performance in Image Filtering on GPU
+{
+  "status": "verified",
+  "source": "OpenAlex",
+  "id": "https://openalex.org/W2150606860",
+  "catalog_title": "FFT and Convolution Performance in Image Filtering on GPU",
+  "doi": "https://doi.org/10.1109/iv.2006.53",
+  "year": 2006
+}
+```
