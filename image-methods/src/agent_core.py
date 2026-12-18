@@ -24,9 +24,11 @@ def scripted_llm(plan, answer):
     return llm
 
 # ---------------------------------------------------------------- ведущее приложение: цикл
-def run_agent(question, llm, system, tools, impl, max_steps=8):
-    messages = [{"role": "system", "content": system},
-                {"role": "user", "content": question}]
+def run_agent(question, llm, system, tools, impl, max_steps=8, *, history=()):
+    messages = [
+        {"role": "system", "content": system},
+        *history,
+        {"role": "user", "content": question}]
     for step in range(1, max_steps + 1):
         m = llm(messages, tools)                      # модель решает, что делать дальше
         messages.append(m)
@@ -47,3 +49,4 @@ def run_agent(question, llm, system, tools, impl, max_steps=8):
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": text})
     print("лимит шагов исчерпан")
     return messages
+
