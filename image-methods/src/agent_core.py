@@ -6,8 +6,9 @@ def openai_llm(messages, tools):
     """Настоящая модель через OpenAI-совместимый API."""
     from openai import OpenAI
     client = OpenAI(api_key=os.environ["LLM_API_KEY"], base_url=os.environ.get("LLM_BASE_URL"))
+    options = {"tools": tools} if tools else {}
     r = client.chat.completions.create(model=os.environ.get("LLM_MODEL", "gpt-4o-mini"),
-                                       messages=messages, tools=tools)
+                                       messages=messages, **options)
     return r.choices[0].message.model_dump(exclude_none=True)
 
 def scripted_llm(plan, answer):
@@ -47,6 +48,23 @@ def run_agent(question, llm, system, tools, impl, max_steps=8, *, history=()):
             print(f"[{step}] модель вызвала {name}({args})")
             print(f"    <- {text[:160]}{'…' if len(text) > 160 else ''}")
             messages.append({"role": "tool", "tool_call_id": tc["id"], "content": text})
-    print("лимит шагов исчерпан")
-    return messages
+    print("Лимит шагов исчерпан. Итоговый ответ из полученной информации:")
 
+    final_system = {
+        **messages[0],
+        "content": messages[0]["content"] + (
+            "\nИнструменты больше недоступны. Ответь по имеющимся данным. "
+            "Если в корпусе недостаточно сведений, скажи об этом  пользователю прямо, ничего не выдумывай."
+        )
+    }
+
+    final = llm([final_system, *messages[1:]], [])
+    answer = (final.get("content") or "").strip()
+
+    if answer and not final.get("tool_calls"):
+        messages.append(final)
+        print(f"[{max_steps + 1}] ответ модели:\n{answer}")
+    else:
+        print("Итоговый ответ не получен.")
+
+    return messages
